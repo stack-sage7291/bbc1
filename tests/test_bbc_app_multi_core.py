@@ -5,6 +5,7 @@ import binascii
 import time
 import random
 
+import os
 import sys
 sys.path.extend(["../"])
 from bbc1.common import bbclib
@@ -81,6 +82,16 @@ class TestBBcAppClient(object):
     def test_00_setup(self):
         print("\n-----", sys._getframe().f_code.co_name, "-----")
         print("domain_id =", binascii.b2a_hex(domain_id))
+
+        keypair = bbclib.KeyPair()
+        keypair.generate()
+        keyname = domain_id.hex() + ".pem"
+        try:
+            os.mkdir(".bbc1")
+        except:
+            pass
+        with open(os.path.join(".bbc1", keyname), "wb") as f:
+            f.write(keypair.get_private_key_in_pem())
 
         global msg_processor
         prepare(core_num=core_num, client_num=client_num, loglevel=LOGLEVEL)
